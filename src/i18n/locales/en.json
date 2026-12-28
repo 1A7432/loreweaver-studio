@@ -74,7 +74,7 @@
         "other": "Server note: {{code}}"
       },
       "problem": {
-        "no_engine": "No Loreweaver server was found. Install one so that a `loreweaver` executable is on your PATH, or install Bun and point “Engine checkout” in the studio’s AI & engine settings at a copy of the Loreweaver repository (v3 branch, `bun install` run). No 3.0 server can be downloaded yet.",
+        "no_engine": "No Loreweaver server was found. Install one so that a `loreweaver` executable is on your PATH, or install Bun and point “Engine checkout” in the studio’s AI & engine settings at a copy of the Loreweaver repository (`bun install` run). The Loreweaver repository's README has the one-line installer.",
         "already_running": "A local server this app started is already running for another folder ({{dir}}). Stop it first.",
         "bad_settings": "The server refused its settings:",
         "refused": "The server refused to start ({{code}}).",
@@ -927,7 +927,7 @@
       "forgetKey": "Clear",
       "keyHint": "Stored locally with the rest of your settings, in plain text. Requests are sent from the native side, so the key never reaches a page. Anyone with access to this machine's profile can read it — use a key you are willing to keep there.",
       "engineRepo": "Engine checkout (optional)",
-      "engineRepoHint": "Path to a loreweaver checkout (v3 branch, with `bun install` run). Studio runs it as `bun <checkout>/server/src/cli/main.ts` — to build packs, and to host a server locally — when no `loreweaver` executable is on PATH.",
+      "engineRepoHint": "Path to a loreweaver checkout (with `bun install` run). Studio runs it as `bun <checkout>/server/src/cli/main.ts` — to build packs, and to host a server locally — when no `loreweaver` executable is on PATH.",
       "browse": "Browse…",
       "done": "Done",
       "panelTitle": "AI card draft",

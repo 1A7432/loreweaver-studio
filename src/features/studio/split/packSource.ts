@@ -270,7 +270,7 @@ function extensionOf(path: string): string {
 }
 
 /** Where an author reads how to write a module (the engine's module SDK guide). */
-export const SDK_GUIDE_URL = "https://github.com/1A7432/loreweaver/blob/v3/sdk/README.md"
+export const SDK_GUIDE_URL = "https://github.com/1A7432/loreweaver/blob/main/sdk/README.md"
 
 /** Whether a module's source names its id where `defineModule` takes it. Advisory: Studio
  * does not parse TypeScript, so this only catches the plain mismatch. */

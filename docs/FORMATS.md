@@ -1,15 +1,15 @@
 # Formats Studio writes
 
 Studio keeps **no copy of a format specification**. The formats are the engine's, specified in
-its LWF documents (CC BY 4.0) on the `v3` branch:
+its LWF documents (CC BY 4.0) in its repository:
 
-- [pack.md](https://github.com/1A7432/loreweaver/blob/v3/docs/lwf/formats/pack.md) — the
+- [pack.md](https://github.com/1A7432/loreweaver/blob/main/docs/lwf/formats/pack.md) — the
   `.lwpack` container, manifest 3, every content kind, the trust card;
-- [panels.md](https://github.com/1A7432/loreweaver/blob/v3/docs/lwf/formats/panels.md) — panels
+- [panels.md](https://github.com/1A7432/loreweaver/blob/main/docs/lwf/formats/panels.md) — panels
   3.0;
-- [cards.md](https://github.com/1A7432/loreweaver/blob/v3/docs/lwf/formats/cards.md) — the native
+- [cards.md](https://github.com/1A7432/loreweaver/blob/main/docs/lwf/formats/cards.md) — the native
   lorecard and SillyTavern cards (where it and the engine's code disagree, the code wins);
-- the module SDK guide: [sdk/README.md](https://github.com/1A7432/loreweaver/blob/v3/sdk/README.md).
+- the module SDK guide: [sdk/README.md](https://github.com/1A7432/loreweaver/blob/main/sdk/README.md).
 
 What this page records is how Studio maps onto them — which file in this repository writes what —
 and what it deliberately no longer writes. That Studio's output is accepted is not claimed here:

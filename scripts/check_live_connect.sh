@@ -20,7 +20,7 @@
 # gives — the hash must be the file's sha256 and the bytes the file's (check_roundtrip.sh f).
 #
 # Usage:  bash scripts/check_live_connect.sh   (also the live stage of check_roundtrip.sh)
-# Engine repo: $TRPG_KP_REPO, default ../trpg_kp (sibling checkout, branch v3,
+# Engine repo: $TRPG_KP_REPO, default ../trpg_kp (sibling checkout, branch main,
 # with `bun install` run at its root).
 #
 # The server runs sandboxed, so nothing touches the operator's own data or
@@ -53,7 +53,7 @@ fail() {
 [ -d "$ENGINE_REPO" ] || fail "engine repo not found at $ENGINE_REPO (set TRPG_KP_REPO)"
 ENGINE_REPO="$(cd "$ENGINE_REPO" && pwd)"
 ENTRY="$ENGINE_REPO/server/src/cli/main.ts"
-[ -f "$ENTRY" ] || fail "$ENGINE_REPO has no protocol 3.0 server ($ENTRY missing) — check out the engine's v3 branch"
+[ -f "$ENTRY" ] || fail "$ENGINE_REPO has no protocol 3.0 server ($ENTRY missing) — check out the engine's main branch"
 [ -d "$ENGINE_REPO/node_modules" ] || fail "the engine's dependencies are not installed — run 'bun install' in $ENGINE_REPO"
 command -v bun >/dev/null 2>&1 || fail "bun not found on PATH"
 command -v cargo >/dev/null 2>&1 || fail "cargo not found on PATH"

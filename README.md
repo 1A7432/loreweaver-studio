@@ -4,14 +4,14 @@ The desktop client for [Loreweaver](https://github.com/1A7432/loreweaver) — th
 gamemaster engine — and its pack-authoring studio. Built with Tauri 2 (Rust core +
 TypeScript/React UI), targeting desktop (macOS / Windows / Linux) and, later, mobile.
 
-> **This branch (`v3`) targets the engine's 3.0 rewrite** (its `v3` branch: a Bun server,
-> wire protocol 3.0, pack manifest 3, panels 3.0). It speaks protocol 3.0 only — it does not
-> connect to a 2.x server, and the packs it writes do not install on one. `main` is the 2.x
-> client.
+> **The source here is for Loreweaver 3** (wire protocol 3.0, pack manifest 3, panels 3.0). It does
+> not connect to a 2.x server, and the packs it writes do not install on one. **The released
+> version, 0.1.0, is still the 2.x client**: it cannot connect to a 3.0 server. To use Studio with
+> Loreweaver 3 today, build it from source.
 
 ## Install
 
-Grab an installer from the [latest release](https://github.com/1A7432/loreweaver-studio/releases/latest):
+Installers for 0.1.0, the 2.x client, are on the [latest release](https://github.com/1A7432/loreweaver-studio/releases/latest):
 
 - **macOS** — `.dmg` (separate Apple-silicon and Intel builds). The builds are not
   yet notarized, so the first launch needs one extra step: right-click the app →
@@ -20,7 +20,7 @@ Grab an installer from the [latest release](https://github.com/1A7432/loreweaver
   choose **More info → Run anyway**.
 - **Linux** — `.AppImage` (`chmod +x` and run) or `.deb`.
 
-Or build from source with Rust stable and [Bun](https://bun.sh):
+For Loreweaver 3, build from source with Rust stable and [Bun](https://bun.sh):
 
 ```sh
 git clone https://github.com/1A7432/loreweaver-studio && cd loreweaver-studio
@@ -45,12 +45,12 @@ quitting the app stops it — and so does the app crashing or being killed: the 
 with `--until-stdin-closes` and stops when the app's end of its input goes away. A folder
 another live server holds (a terminal client's, say) is refused, in so many words.
 
-What it needs — there is **no published 3.0 server to download yet**, so the app does not
-download one:
+What it needs — the app does not download a server itself:
 
-- a `loreweaver` executable (3.x) on your PATH, **or**
+- a `loreweaver` executable (3.x) on your PATH, which is where the engine's
+  [installer](https://github.com/1A7432/loreweaver#1-install) puts it, **or**
 - [Bun](https://bun.sh) and a checkout of the [engine](https://github.com/1A7432/loreweaver)
-  on its `v3` branch with `bun install` run at its root, set as **Engine checkout** in the
+  with `bun install` run at its root, set as **Engine checkout** in the
   studio's _AI & engine settings_ (the same setting the pack builder uses).
 
 Where things live: the server's folder is the one you pick on the connect screen, or by
@@ -103,7 +103,7 @@ Two modes, one app:
     provider (OpenAI-compatible or Anthropic); requests leave from the Rust side.
 
 The formats themselves are the engine's, specified in its
-[docs/lwf](https://github.com/1A7432/loreweaver/tree/v3/docs/lwf) (pack, panels, cards) — see
+[docs/lwf](https://github.com/1A7432/loreweaver/tree/main/docs/lwf) (pack, panels, cards) — see
 [docs/FORMATS.md](docs/FORMATS.md) for how Studio maps onto them.
 
 ## Architecture
@@ -113,8 +113,8 @@ The formats themselves are the engine's, specified in its
   them. The protocol itself — hello, resume, frames, views — is the protocol package's
   `Session`; one connection owner in TypeScript drives it. The WebView never does networking.
 - **Frontend**: React + TypeScript + Vite, `zustand` state, `i18next` (en/zh).
-- **Protocol 3.0 library**: `loreweaver-protocol` (`/v3`), taken from the engine checkout's
-  `clients/protocol` by path until 3.0.0 is on npm.
+- **Protocol 3.0 library**: [`loreweaver-protocol`](https://www.npmjs.com/package/loreweaver-protocol)
+  (`/v3`), from npm.
 - **Engine command line** (`src-tauri/src/engine.rs`): a `loreweaver` executable on PATH, or an
   engine checkout run as `bun <dir>/server/src/cli/main.ts`, always from a temporary working
   directory and with the caller's `TRPG_*` variables removed. Each command prints one JSON
@@ -187,11 +187,11 @@ own code writes, and fails on any mismatch:
   itself when its input pipe ends (`--until-stdin-closes`); a `TRPG_*` model setting the server
   would refuse is exported to prove none reaches it. `LIVE_CONNECT=0` skips f and g.
 
-It needs the engine checkout (default `../trpg_kp`, override with `TRPG_KP_REPO`), on its `v3`
-branch, with `bun install` run at its root:
+It needs the engine checkout (default `../trpg_kp`, override with `TRPG_KP_REPO`),
+with `bun install` run at its root:
 
 ```sh
-git clone --branch v3 https://github.com/1A7432/loreweaver.git ../trpg_kp   # once
+git clone https://github.com/1A7432/loreweaver.git ../trpg_kp   # once
 (cd ../trpg_kp && bun install)                                             # once
 bun run roundtrip
 ```

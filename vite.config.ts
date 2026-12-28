@@ -5,11 +5,9 @@ import { defineConfig } from "vite"
 import pkg from "./package.json" with { type: "json" }
 
 // Protocol 3.0's client library, `loreweaver-protocol/v3`, resolved to its TypeScript SOURCE.
-// TEMPORARY: until loreweaver-protocol 3.0.0 is on npm, the package is the engine checkout's
-// `clients/protocol`, installed from the path `../trpg_kp/clients/protocol` (package.json; CI
-// clones the engine's `v3` branch there). Its `./v3` export points at a `dist/` nobody builds
-// unless asked, and only Bun's own `bun` condition points at the source — so the one entry is
-// aliased here (vite, vitest) and in tsconfig.json `paths` (tsc).
+// The npm package carries its source beside `dist/`; the scripts Bun runs read the source too
+// (the package's `bun` condition), so the app, the tests and the scripts share one copy. Aliased
+// here (vite, vitest) and in tsconfig.json `paths` (tsc).
 const PROTOCOL_V3 = fileURLToPath(
   new URL("./node_modules/loreweaver-protocol/src/v3/index.ts", import.meta.url),
 )

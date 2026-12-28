@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    # v3: the move to protocol 3.0 lives on its own branch until it is released.
+    # v3: the branch the move to protocol 3.0 was written on, now merged.
     branches: [main, v3]
   pull_request:
 
@@ -38,12 +38,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # TEMPORARY: protocol 3.0's client library (`loreweaver-protocol/v3`) is a
-      # path dependency on the engine checkout's `clients/protocol` until
-      # loreweaver-protocol 3.0.0 is on npm (package.json, vite.config.ts), so
-      # the engine's v3 branch must sit at the sibling path ../trpg_kp.
-      - name: Clone the loreweaver engine (v3) for the protocol 3.0 library
-        run: git clone --depth 1 --branch v3 https://github.com/1A7432/loreweaver.git ../trpg_kp
       - uses: oven-sh/setup-bun@v2
       - run: bun install
       - run: bun run lint
@@ -63,10 +57,10 @@ jobs:
       # builder and installer, its card and panels readers, and its server
       # (`serve --local`, dialled through the real Rust link, and hosted by the
       # app's own host-local code, with its test-only loopback option so that no
-      # stage needs a network). The engine's v3 branch must sit at the
+      # stage needs a network). The engine's main branch must sit at the
       # script's default sibling path ../trpg_kp.
-      - name: Clone the loreweaver engine (v3)
-        run: git clone --depth 1 --branch v3 https://github.com/1A7432/loreweaver.git ../trpg_kp
+      - name: Clone the loreweaver engine
+        run: git clone --depth 1 https://github.com/1A7432/loreweaver.git ../trpg_kp
       - uses: oven-sh/setup-bun@v2
       - run: bun install
       - name: Install the engine's dependencies

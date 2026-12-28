@@ -74,7 +74,7 @@
         "other": "服务器提示：{{code}}"
       },
       "problem": {
-        "no_engine": "找不到 Loreweaver 服务器。请安装一个，让 PATH 里有 `loreweaver` 可执行文件；或者安装 Bun，并在创作工作室“AI 与引擎设置”的“引擎检出目录”里指向 Loreweaver 仓库的副本（v3 分支，已运行 `bun install`）。目前还没有可下载的 3.0 服务器。",
+        "no_engine": "找不到 Loreweaver 服务器。请安装一个，让 PATH 里有 `loreweaver` 可执行文件；或者安装 Bun，并在创作工作室“AI 与引擎设置”的“引擎检出目录”里指向 Loreweaver 仓库的副本（已运行 `bun install`）。Loreweaver 仓库的 README 里有一行命令的安装脚本。",
         "already_running": "本应用启动的本地服务器正在另一个目录运行（{{dir}}）。请先停止它。",
         "bad_settings": "服务器拒绝了它的设置：",
         "refused": "服务器拒绝启动（{{code}}）。",
@@ -927,7 +927,7 @@
       "forgetKey": "清除",
       "keyHint": "与其他设置一起明文存在本地。请求由原生侧发出，密钥不会进入页面。能访问这台机器用户配置的人都读得到——请使用你愿意放在这里的密钥。",
       "engineRepo": "引擎检出目录（可选）",
-      "engineRepoHint": "loreweaver 仓库的检出目录（v3 分支，已运行 `bun install`）。PATH 上没有 `loreweaver` 时，Studio 用 `bun <目录>/server/src/cli/main.ts` 打包和本地托管服务器。",
+      "engineRepoHint": "loreweaver 仓库的检出目录（已运行 `bun install`）。PATH 上没有 `loreweaver` 时，Studio 用 `bun <目录>/server/src/cli/main.ts` 打包和本地托管服务器。",
       "browse": "浏览…",
       "done": "完成",
       "panelTitle": "AI 制卡",

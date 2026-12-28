@@ -1,8 +1,8 @@
 # UI panels
 
 The panels format is the engine's: **panels 3.0**, specified in
-[docs/lwf/formats/panels.md](https://github.com/1A7432/loreweaver/blob/v3/docs/lwf/formats/panels.md)
-on the engine's `v3` branch, and the wire shape of the `panels` view in its `docs/protocol.md`.
+[docs/lwf/formats/panels.md](https://github.com/1A7432/loreweaver/blob/main/docs/lwf/formats/panels.md)
+in the engine's repository, and the wire shape of the `panels` view in its `docs/protocol.md`.
 This repository keeps no copy of it.
 
 In this repository:

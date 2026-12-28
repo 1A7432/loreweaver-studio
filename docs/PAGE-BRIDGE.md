@@ -1,8 +1,8 @@
 # The page bridge (version 2)
 
 A **page panel** is one self-contained HTML file a pack ships ([LWF panels §7
-"Pages"](https://github.com/1A7432/loreweaver/blob/v3/docs/lwf/formats/panels.md) on the
-engine's `v3` branch). The format leaves the bridge between a page and the client "the desktop
+"Pages"](https://github.com/1A7432/loreweaver/blob/main/docs/lwf/formats/panels.md) in the
+engine's repository). The format leaves the bridge between a page and the client "the desktop
 client's to define". This document is that definition: the `window.loreweaver` object
 Loreweaver Studio gives a page, what a page may and may not do, and the limits it runs under.
 It is the reference; the code is `src/features/play/panels/bridge.ts` (both sides),

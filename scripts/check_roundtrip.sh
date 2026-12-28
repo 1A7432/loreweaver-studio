@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cross-repo round-trip gate (studio ↔ engine), against the REAL protocol 3.0 engine (the
-# engine repository's `v3` branch: a Bun server). Every stage runs the engine's own code on
+# engine repository: a Bun server). Every stage runs the engine's own code on
 # what Studio's own code wrote; a mismatch anywhere fails the gate.
 #
 #   a. generate   the app's REAL `buildPackSourcePlan` lays out a pack source tree that
@@ -46,7 +46,7 @@
 # variable of the caller's shell removed. Temporary directories are removed on every exit.
 #
 # Usage:  bash scripts/check_roundtrip.sh        (or: bun run roundtrip)
-# Engine repo: $TRPG_KP_REPO, default ../trpg_kp (sibling checkout, branch v3, with
+# Engine repo: $TRPG_KP_REPO, default ../trpg_kp (sibling checkout, branch main, with
 # `bun install` run at its root).
 
 set -euo pipefail
@@ -60,10 +60,10 @@ fail() {
   exit 1
 }
 
-[ -d "$ENGINE_REPO" ] || fail "engine repo not found at $ENGINE_REPO (clone https://github.com/1A7432/loreweaver.git, branch v3, or set TRPG_KP_REPO)"
+[ -d "$ENGINE_REPO" ] || fail "engine repo not found at $ENGINE_REPO (clone https://github.com/1A7432/loreweaver.git, or set TRPG_KP_REPO)"
 ENGINE_REPO="$(cd "$ENGINE_REPO" && pwd)"
 ENTRY="$ENGINE_REPO/server/src/cli/main.ts"
-[ -f "$ENTRY" ] || fail "$ENGINE_REPO has no protocol 3.0 engine ($ENTRY missing) — check out the engine's v3 branch"
+[ -f "$ENTRY" ] || fail "$ENGINE_REPO has no protocol 3.0 engine ($ENTRY missing) — check out the engine's main branch"
 [ -d "$ENGINE_REPO/node_modules" ] || fail "the engine's dependencies are not installed — run 'bun install' in $ENGINE_REPO"
 command -v bun >/dev/null 2>&1 || fail "bun not found on PATH"
 
