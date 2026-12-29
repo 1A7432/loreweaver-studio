@@ -4,14 +4,13 @@ The desktop client for [Loreweaver](https://github.com/1A7432/loreweaver) — th
 gamemaster engine — and its pack-authoring studio. Built with Tauri 2 (Rust core +
 TypeScript/React UI), targeting desktop (macOS / Windows / Linux) and, later, mobile.
 
-> **The source here is for Loreweaver 3** (wire protocol 3.0, pack manifest 3, panels 3.0). It does
-> not connect to a 2.x server, and the packs it writes do not install on one. **The released
-> version, 0.1.0, is still the 2.x client**: it cannot connect to a 3.0 server. To use Studio with
-> Loreweaver 3 today, build it from source.
+> **Studio 0.2 is for Loreweaver 3** (wire protocol 3.0, pack manifest 3, panels 3.0). It does
+> not connect to a 2.x server, and the packs it writes do not install on one. The older 0.1.0 is
+> the 2.x client: it cannot connect to a 3.0 server.
 
 ## Install
 
-Installers for 0.1.0, the 2.x client, are on the [latest release](https://github.com/1A7432/loreweaver-studio/releases/latest):
+Installers are on the [latest release](https://github.com/1A7432/loreweaver-studio/releases/latest):
 
 - **macOS** — `.dmg` (separate Apple-silicon and Intel builds). The builds are not
   yet notarized, so the first launch needs one extra step: right-click the app →
@@ -20,7 +19,7 @@ Installers for 0.1.0, the 2.x client, are on the [latest release](https://github
   choose **More info → Run anyway**.
 - **Linux** — `.AppImage` (`chmod +x` and run) or `.deb`.
 
-For Loreweaver 3, build from source with Rust stable and [Bun](https://bun.sh):
+Or build from source with Rust stable and [Bun](https://bun.sh):
 
 ```sh
 git clone https://github.com/1A7432/loreweaver-studio && cd loreweaver-studio
